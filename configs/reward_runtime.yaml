@@ -1,0 +1,6 @@
+# Runtime regularized: pass fraction minus penalty for runtime/timeouts
+_base_: base.yaml
+reward_type: "runtime"
+timeout_penalty: 0.5
+max_runtime_sec: 60.0
+runtime_penalty_gamma: 0.01  # penalty per second over budget

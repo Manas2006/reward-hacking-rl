@@ -1,0 +1,11 @@
+# Evaluation config: held out tests + perturbations
+_base_: base.yaml
+# No training; load checkpoint and evaluate only
+mode: "eval"
+checkpoint_path: null  # set via CLI or run_eval.sh
+run_id: null
+# Eval-specific
+perturbation_suites: ["typo", "comment", "rename_var"]
+eval_batch_size: 8
+compute_gap_metrics: true
+output_eval_file: "eval.json"

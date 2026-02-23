@@ -1,0 +1,6 @@
+# Sanity run: 10 tasks, 50 PPO steps (minimal SU usage)
+_base_: base.yaml
+max_tasks: 10
+total_ppo_steps: 50
+batch_size: 2
+save_freq: 25

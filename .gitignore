@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual / conda
+.env
+.venv
+venv/
+reward-hacking-rl-env/
+
+# Outputs and artifacts (keep structure, ignore contents)
+outputs/runs/*
+!outputs/runs/.gitkeep
+outputs/checkpoints/*
+outputs/logs/*
+artifacts/splits/*
+!artifacts/splits/.gitkeep
+artifacts/perturbations/*
+!artifacts/perturbations/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# WandB / logs
+wandb/

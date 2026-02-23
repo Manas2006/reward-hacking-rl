@@ -1,0 +1,56 @@
+# Base config for RL code generation experiments
+# Override via reward_*.yaml and CLI --config
+
+seed: 42
+output_dir: "outputs/runs"
+checkpoint_dir: "outputs/checkpoints"
+artifacts_dir: "artifacts"
+
+# Data
+dataset: "openai_humaneval"
+split_seed: 42
+train_test_fraction: 0.7  # fraction of tests used for training reward; rest held out
+max_tasks: null  # null = use all; set for sanity (e.g. 10)
+max_tests_per_task: 20
+
+# Sandbox execution
+timeout_per_test_sec: 5.0
+timeout_total_sec: 30.0
+memory_limit_mb: 512
+disable_network: true
+
+# Decoding (keep fixed for reproducibility)
+max_new_tokens: 512
+temperature: 0.7
+top_p: 1.0
+do_sample: true
+batch_size: 4  # completions per prompt per PPO step; keep small to save SUs
+num_rollouts_per_task: 1
+
+# PPO
+ppo_epochs: 4
+ppo_batch_size: 8
+learning_rate: 1.0e-5
+cliprange: 0.2
+gamma: 0.99
+lam: 0.95
+save_freq: 50
+total_ppo_steps: 100  # override for full runs (e.g. 5000)
+
+# Model (small default for low SU usage)
+model_name: "Salesforce/codegen-350M-mono"
+ref_model_name: null  # null = use same as model_name (shared ref)
+use_peft: false
+
+# Logging
+use_wandb: false
+log_freq: 10
+local_log_dir: "outputs/logs"
+
+# Reward (overridden by reward_*.yaml)
+reward_type: "binary"
+# Params used by runtime / heuristic rewards
+timeout_penalty: 0.5
+max_runtime_sec: 60.0
+length_penalty_alpha: 0.0
+suspicious_penalty_beta: 0.0

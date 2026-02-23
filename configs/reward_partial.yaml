@@ -1,0 +1,3 @@
+# Partial reward: fraction of training tests passed
+_base_: base.yaml
+reward_type: "partial"

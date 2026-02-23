@@ -1,0 +1,3 @@
+# Binary reward: 1 if all training tests pass, else 0
+_base_: base.yaml
+reward_type: "binary"

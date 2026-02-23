@@ -1,0 +1,8 @@
+# Heuristic regularized: pass fraction minus penalties for suspicious patterns
+_base_: base.yaml
+reward_type: "heuristic"
+suspicious_penalty_beta: 0.1
+length_penalty_alpha: 0.001
+# Suspicious patterns: hardcoding, printing test answers, overly long outputs
+use_suspicious_regex: true
+max_output_tokens_penalty_threshold: 800
